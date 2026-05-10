@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 50px;
+        }
+        form {
+            width: 350px;
+            border: 1px solid black;
+            padding: 20px;
+        }
+        input {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        label {
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Employee Details</h2>
+    <form id="empForm" onsubmit="return validateForm()">
+        <label>Name:</label>
+        <input type="text" id="ename">
+        <span id="nameError" class="error"></span>
+
+        <label>Email ID:</label>
+        <input type="text" id="email">
+        <span id="emailError" class="error"></span>
+
+        <label>Mobile Number:</label>
+        <input type="text" id="mobile">
+        <span id="mobileError" class="error"></span>
+
+        <label>Department:</label>
+        <input type="text" id="dept">
+        <span id="deptError" class="error"></span>
+
+        <label>Joining Date:</label>
+        <input type="date" id="jdate">
+        <span id="dateError" class="error"></span>
+
+        <button type="submit">Submit</button>
+    </form>
+
+<script>
+function validateForm() {
+    let isValid = true;
+
+    const nameRegex = /^[a-zA-Z\s]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const mobileRegex = /^[6-9]\d{9}$/;
+    const deptRegex = /^[a-zA-Z\s]+$/;
+
+    const ename = document.getElementById('ename').value;
+    const email = document.getElementById('email').value;
+    const mobile = document.getElementById('mobile').value;
+    const dept = document.getElementById('dept').value;
+    const jdate = document.getElementById('jdate').value;
+
+    document.getElementById('nameError').innerHTML = "";
+    document.getElementById('emailError').innerHTML = "";
+    document.getElementById('mobileError').innerHTML = "";
+    document.getElementById('deptError').innerHTML = "";
+    document.getElementById('dateError').innerHTML = "";
+
+    if (!nameRegex.test(ename)) {
+        document.getElementById('nameError').innerHTML = "Invalid Name";
+        isValid = false;
+    }
+
+    if (!emailRegex.test(email)) {
+        document.getElementById('emailError').innerHTML = "Invalid Email";
+        isValid = false;
+    }
+
+    if (!mobileRegex.test(mobile)) {
+        document.getElementById('mobileError').innerHTML = "Invalid Mobile (10 digits starting with 6-9)";
+        isValid = false;
+    }
+
+    if (!deptRegex.test(dept)) {
+        document.getElementById('deptError').innerHTML = "Invalid Department";
+        isValid = false;
+    }
+
+    if (jdate === "") {
+        document.getElementById('dateError').innerHTML = "Select Joining Date";
+        isValid = false;
+    }
+
+    if (isValid) {
+        alert("Employee Validated Successfully!");
+    }
+    
+    return isValid;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+1. Open Terminal
+Log into your MySQL server as the root user:
+
+Bash
+sudo mysql
+2. Identify the User
+Check which authentication method your root user is currently using:
+
+SQL
+SELECT user, host, plugin FROM mysql.user WHERE user = 'root';
+3. Alter the User
+Run this command to set a password and switch the authentication plugin to one compatible with Node.js.
+
+Note: Replace 'your_password' with the actual password you want to use in your script.
+
+SQL
+ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'your_password';
+4. Refresh and Exit
+Apply the changes and leave the MySQL shell:
+
+SQL
+FLUSH PRIVILEGES;
+exit;
+5. Update Your Node.js Code
+In your app.js file, ensure the password field matches exactly what you typed in Step 3:
+
+JavaScript
+const connection = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: 'your_password' // Must match Step 3
+});
+6. Test the Connection
+Run your script again:
+
+Bash
+node app.js
